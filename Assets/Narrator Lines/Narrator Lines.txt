@@ -1,0 +1,8 @@
+id	texto
+death_first	Sentado <color=#FFB3BA>debajo</color> de un <a:wave><a:rainbow>mango</a:rainbow></a:wave>
+death_g1	<color=#D5BAFF>Ahora sí.</color><p:1.5> <a:shake>Se trancó esta pinga</a:shake>
+death_g2	A <a:shake>mimir</a:shake> zzz
+death_g3	Pal <a:wave>loby, <p:0.5/><a:shake>gustavo</a:shake>
+death_many	<color=#B5EAD7>Hola sí alguien sabe</color> <a:shake>hasta cuando es esto</a:shake>
+death_five	CINCO <p:1/><a:Shake>nananana</a:shake> <a:WAVE>olaaaa</a:Wave> fin
+death_ten	Dale

@@ -57,3 +57,27 @@ public class WaveAnimator : ITextAnimator
         }
     }
 }
+
+public class RainbowAnimator : ITextAnimator
+{
+    private const float hueVariation = 3f;
+    private const float speed = 1.5f;
+
+    public TMP_VertexDataUpdateFlags Flags => TMP_VertexDataUpdateFlags.Colors32;
+
+    public void Animate(TMP_Text text, int start, int end, float time)
+    {
+        TMP_TextInfo textInfo = text.textInfo;
+        for (int charIndex = start; charIndex < end; charIndex++)
+        {
+            TMP_CharacterInfo letter = textInfo.characterInfo[charIndex];
+            if (!letter.isVisible) continue;
+
+            float hue = Mathf.Repeat(charIndex * hueVariation + time * speed, 1f);
+            Color32 color = Color.HSVToRGB(hue, 1f, 1f);
+            Color32[] colors = textInfo.meshInfo[letter.materialReferenceIndex].colors32;
+            for (int v = 0; v < 4; v++)
+                colors[letter.vertexIndex + v] = color;
+        }
+    }
+}

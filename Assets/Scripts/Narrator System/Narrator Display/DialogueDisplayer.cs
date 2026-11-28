@@ -33,6 +33,7 @@ public class DialogueDisplayer : MonoBehaviour
         {
             { "shake", new ShakeAnimator() },
             { "wave",  new WaveAnimator() },
+            { "rainbow", new RainbowAnimator() }
         };
     private static readonly int VisibleID = Shader.PropertyToID("_Visible");
 
