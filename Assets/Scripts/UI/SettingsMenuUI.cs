@@ -3,12 +3,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class SettingsMenuUI : MonoBehaviour
 {
     public TMP_Dropdown resolutionsDropdown;
     public TMP_Text paletteText;
+    [SerializeField] private Slider volumeSlider;
     [SerializeField] private string previousSceneName;
+    [SerializeField] private GameObject firstSelection;
 
     private Resolution[] resolutions;
     private ColorPallete[] palletes;
@@ -41,6 +44,12 @@ public class SettingsMenuUI : MonoBehaviour
         resolutionsDropdown.RefreshShownValue();
     }
 
+    private void OnEnable()
+    {
+        if (SettingsManager.instance == null || volumeSlider == null) return;
+        volumeSlider.SetValueWithoutNotify(SettingsManager.instance.CurrentVolume);
+    }
+
     public void GoBack()
     {
         SceneManager.LoadScene(previousSceneName);
@@ -49,6 +58,13 @@ public class SettingsMenuUI : MonoBehaviour
     public void GoBackInPauseMenu()
     {
         if (PauseManager.instance != null) PauseManager.instance.ChangeToPauseUI();
+    }
+
+    public void PreselectButton()
+    {
+        if (EventSystem.current == null || firstSelection == null) return;
+        EventSystem.current.SetSelectedGameObject(null);
+        EventSystem.current.SetSelectedGameObject(firstSelection);
     }
 
     public void OnSliderReleased()

@@ -27,6 +27,7 @@ public class SettingsManager : MonoBehaviour
     [HideInInspector] public bool initialized;
     public static event Action<Color> OnPalleteChange;
     public Color CurrentLightColor { get; private set; }
+    public float CurrentVolume { get; private set; }
 
     private void Awake()
     {
@@ -35,8 +36,9 @@ public class SettingsManager : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-
         instance = this;
+        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.Locked;
         resolutions = Screen.resolutions;
         QualitySettings.vSyncCount = 0;
         Application.targetFrameRate = frameRate;
@@ -74,6 +76,7 @@ public class SettingsManager : MonoBehaviour
 
     public void SetVolume(float volume)
     {
+        CurrentVolume = volume;
         float dB = 20 * Mathf.Log10(Mathf.Max(volume, 0.0001f));
         audioMixer.SetFloat("Volume", dB);
         if (DataManager.instance != null)

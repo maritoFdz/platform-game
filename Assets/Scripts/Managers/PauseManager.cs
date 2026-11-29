@@ -1,25 +1,26 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 public class PauseManager : MonoBehaviour
 {
     public static PauseManager instance;
 
-    [SerializeField] private Canvas settingsUI;
-    [SerializeField] private Canvas pauseUI;
+    [SerializeField] private SettingsMenuUI settingsUI;
+    [SerializeField] private PauseMenuUI pauseUI;
 
-    private Canvas currentUI;
+    private MonoBehaviour currentUI;
 
     public bool IsPaused { get; private set; }
 
     private void Awake()
     {
-        Time.timeScale = 1f;
         if (instance != null)
         {
             Destroy(gameObject);
             return;
         }
         instance = this;
+        Time.timeScale = 1f;
     }
 
     private void Start()
@@ -43,6 +44,7 @@ public class PauseManager : MonoBehaviour
 
     public void UnpauseGame()
     {
+        if (SliderBehaviour.IsEditing) return;
         if (!IsPaused) return;
         if (currentUI != pauseUI)
         {
@@ -62,31 +64,31 @@ public class PauseManager : MonoBehaviour
 
     public void ChangeToPauseUI()
     {
-        if (pauseUI != null && settingsUI != null)
-        {
-            settingsUI.gameObject.SetActive(false);
-            pauseUI.gameObject.SetActive(true);
-            currentUI = pauseUI;
-        }
+        if (pauseUI == null || currentUI == pauseUI) return;
+        if (settingsUI != null) settingsUI.gameObject.SetActive(false);
+        pauseUI.gameObject.SetActive(true);
+        pauseUI.PreselectButton();
+        currentUI = pauseUI;
     }
 
     public void ChangeToSettingsUI()
     {
-        if (pauseUI != null && settingsUI != null)
-        {
-            pauseUI.gameObject.SetActive(false);
-            settingsUI.gameObject.SetActive(true);
-            currentUI = settingsUI;
-        }
+        if (settingsUI == null || currentUI == settingsUI) return;
+        if (pauseUI != null) pauseUI.gameObject.SetActive(false);
+        settingsUI.gameObject.SetActive(true);
+        settingsUI.PreselectButton();
+        currentUI = settingsUI;
     }
 
     public void DisableAllMenus()
     {
-        if (pauseUI != null && settingsUI != null)
+        if (pauseUI != null)
         {
+            pauseUI.ResetSelection();
             pauseUI.gameObject.SetActive(false);
-            settingsUI.gameObject.SetActive(false);
-            currentUI = null;
         }
+        if (settingsUI != null) settingsUI.gameObject.SetActive(false);
+        currentUI = null;
+        if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
     }
 }
