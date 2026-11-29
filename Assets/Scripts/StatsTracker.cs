@@ -89,18 +89,18 @@ public class StatsTracker : MonoBehaviour
     {
         statsChannel.OnStatUpdated -= UpdateStat;
         statsChannel.OnLocalStatsReset -= ResetLocalStats;
-        statsChannel.OnLocalStatsReset -= SaveStats;
+        statsChannel.OnSaveRequested -= SaveStats;
 
         statsChannel.OnStatUpdated += UpdateStat;
         statsChannel.OnLocalStatsReset += ResetLocalStats;
-        statsChannel.OnLocalStatsReset += SaveStats;
+        statsChannel.OnSaveRequested += SaveStats;
     }
 
     private void OnDisable()
     {
         statsChannel.OnStatUpdated -= UpdateStat;
         statsChannel.OnLocalStatsReset -= ResetLocalStats;
-        statsChannel.OnLocalStatsReset -= SaveStats;
+        statsChannel.OnSaveRequested -= SaveStats;
     }
 
     private void OnApplicationQuit()

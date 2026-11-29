@@ -6,6 +6,7 @@ public class StatsChannel : ScriptableObject
 {
     public event Action<EventClassification> OnStatUpdated;
     public event Action OnLocalStatsReset;
+    public event Action OnSaveRequested;
     public event Action<EventClassification> OnEventOcurred;
 
     public void UpdateStats(EventClassification stat)
@@ -16,6 +17,11 @@ public class StatsChannel : ScriptableObject
     public void ResetLocalStats()
     {
         OnLocalStatsReset?.Invoke();
+    }
+
+    public void SaveGlobalStats()
+    {
+        OnSaveRequested?.Invoke();
     }
 
     public void RaiseEvent(EventClassification eventOcurred)

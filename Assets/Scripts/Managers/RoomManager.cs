@@ -64,7 +64,11 @@ public class RoomManager : MonoBehaviour
     {
         if (DataManager.instance != null)
             DataManager.instance.SaveLastRoom(nextRoomName);
-        if (statsChannel != null) statsChannel.ResetLocalStats();
+        if (statsChannel != null)
+        {
+            statsChannel.ResetLocalStats();
+            statsChannel.SaveGlobalStats();
+        }
         if (SettingsManager.instance != null)
             SceneManager.LoadScene(nextRoomName);
     }

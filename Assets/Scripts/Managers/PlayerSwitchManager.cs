@@ -29,12 +29,16 @@ public class PlayerSwitchManager : MonoBehaviour
     {
         playerInput.Player.Enable();
         playerInput.Player.Switch.performed += Switch;
+        playerInput.Player.Pause.performed += Pause;
+        playerInput.UI.Resume.performed += Unpause;
     }
 
     private void OnDisable()
     {
         playerInput.Player.Disable();
         playerInput.Player.Switch.performed -= Switch;
+        playerInput.Player.Pause.performed -= Pause;
+        playerInput.UI.Resume.performed -= Unpause;
     }
 
     private void Switch(InputAction.CallbackContext callback)
@@ -137,6 +141,18 @@ public class PlayerSwitchManager : MonoBehaviour
             trigger.Activate();
     }
 
+    private void Pause(InputAction.CallbackContext callback)
+    {
+        if (PauseManager.instance == null) return;
+        PauseManager.instance.PauseGame();
+    }
+
+    private void Unpause(InputAction.CallbackContext callback)
+    {
+        if (PauseManager.instance == null) return;
+        PauseManager.instance.UnpauseGame();
+    }
+
     public bool IsAdded(Player player)
     {
         return activePlayers.Contains(player);
@@ -144,11 +160,22 @@ public class PlayerSwitchManager : MonoBehaviour
 
     public void DisableAll()
     {
-        playerInput.Disable();
+        playerInput.Player.Disable();
+        playerInput.UI.Disable();
     }
 
     public void EnableAll()
     {
-        playerInput.Enable();
+        playerInput.Player.Enable();
+    }
+
+    public void EnableUIMap()
+    {
+        playerInput.UI.Enable();
+    }
+
+    public void DisableUIMap()
+    {
+        playerInput.UI.Disable();
     }
 }

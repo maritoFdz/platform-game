@@ -45,7 +45,7 @@ public class RumbleManager : MonoBehaviour
         {
             float ease = parameters.fadeOut ? 1f - (time / parameters.duration) : 1f;
             pad?.SetMotorSpeeds(parameters.lowFreq * ease * intensity, parameters.highFreq * ease * intensity);
-            time += Time.unscaledDeltaTime; // otra mousequerramienta que nos servira mas tarde
+            time += Time.deltaTime;
             yield return null;
         }
         currentPad?.SetMotorSpeeds(0f, 0f);

@@ -272,7 +272,8 @@ public class Player : MonoBehaviour, ICrushable
 
     private void EndSplit(InputAction.CallbackContext callback)
     {
-        if (throwCooldownCounter > 0f)
+        bool paused = PauseManager.instance != null && PauseManager.instance.IsPaused;
+        if (throwCooldownCounter > 0f && !paused)
             Split(); 
         throwCooldownCounter = 0f;
         isSplittingHeld = false;

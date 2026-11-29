@@ -1914,7 +1914,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SettingsMenuUI
   resolutionsDropdown: {fileID: 299370248}
   paletteText: {fileID: 66652077}
-  mainSceneName: Main Menu
+  previousSceneName: Main Menu
 --- !u!1001 &444292404
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -8,7 +8,7 @@ public class SettingsMenuUI : MonoBehaviour
 {
     public TMP_Dropdown resolutionsDropdown;
     public TMP_Text paletteText;
-    [SerializeField] private string mainSceneName;
+    [SerializeField] private string previousSceneName;
 
     private Resolution[] resolutions;
     private ColorPallete[] palletes;
@@ -43,7 +43,12 @@ public class SettingsMenuUI : MonoBehaviour
 
     public void GoBack()
     {
-        SceneManager.LoadScene(mainSceneName);
+        SceneManager.LoadScene(previousSceneName);
+    }
+
+    public void GoBackInPauseMenu()
+    {
+        if (PauseManager.instance != null) PauseManager.instance.ChangeToPauseUI();
     }
 
     public void OnSliderReleased()
