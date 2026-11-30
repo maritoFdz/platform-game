@@ -9,6 +9,7 @@ public class PlayerUI : MonoBehaviour
 {
     public static PlayerUI instance;
 
+    [SerializeField] private BoxCollider2D detectionCol;
     [SerializeField] private Material UIMaterial;
     [SerializeField] private RawImage UI;
     [SerializeField] private float fadeTime;
@@ -16,6 +17,8 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] private float startFlashThreeshold;
     [SerializeField] private float flashWait;
     [SerializeField] private float flashTime;
+    [SerializeField] private float partialFadeAmount;
+    [SerializeField] private float partialFadeTime;
 
     [Header("Dark fade")]
     [SerializeField] private float darkThreshold;
@@ -93,6 +96,16 @@ public class PlayerUI : MonoBehaviour
         UIMaterial.SetFloat(FillHash, currentFill);
     }
 
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player")) FadeTo(partialFadeAmount);
+    }
+
+    private void OnTriggerExit2D(Collider2D collision)
+    {
+        if (collision.CompareTag("Player")) FadeIn(1f);
+    }
+
     private IEnumerator DarkFadeCo(float target)
     {
         float start = UIMaterial.GetFloat(darkHash);
@@ -140,29 +153,34 @@ public class PlayerUI : MonoBehaviour
 
     public void FadeOut()
     {
-        Fade(0f);
+        Fade(0f, fadeTime);
+    }
+
+    public void FadeTo(float amount)
+    {
+        Fade(Mathf.Clamp01(amount), partialFadeTime);
     }
 
     public void FadeIn(float rellenoXD)
     {
-        Fade(1f);
+        Fade(1f, fadeTime);
     }
 
-    private void Fade(float target)
+    private void Fade(float target, float duration)
     {
         if (fadeRoutine != null) StopCoroutine(fadeRoutine);
-        fadeRoutine = StartCoroutine(FadeCo(target));
+        fadeRoutine = StartCoroutine(FadeCo(target, duration));
     }
 
-    private IEnumerator FadeCo(float target)
+    private IEnumerator FadeCo(float target, float duration)
     {
         float start = UI.color.a;
         float time = 0f;
-        while (time < fadeTime)
+        while (time < duration)
         {
             time += Time.deltaTime;
             Color color = UI.color;
-            color.a = Mathf.Lerp(start, target, time / fadeTime);
+            color.a = Mathf.Lerp(start, target, time / duration);
             UI.color = color;
             yield return null;
         }
