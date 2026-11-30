@@ -9833,8 +9833,8 @@ MonoBehaviour:
   m_ShadowVolumeIntensityEnabled: 0
   m_ShadowVolumeIntensity: 0.75
   m_LocalBounds:
-    m_Center: {x: 0.93980026, y: 0.16984999, z: 0}
-    m_Extent: {x: 7.2704, y: 2.4008498, z: 0}
+    m_Center: {x: 0.18475008, y: 0.16984999, z: 0}
+    m_Extent: {x: 6.51535, y: 2.4008498, z: 0}
   m_PointLightInnerAngle: 360
   m_PointLightOuterAngle: 360
   m_PointLightInnerRadius: 0
@@ -9846,8 +9846,8 @@ MonoBehaviour:
   m_ShapeLightFalloffOffset: {x: 0, y: 0}
   m_ShapePath:
   - {x: -4.33, y: -0.23, z: 0}
-  - {x: 6.21, y: -0.23, z: 0}
-  - {x: 6.21, y: 0.57, z: 0}
+  - {x: 4.7, y: -0.23, z: 0}
+  - {x: 4.7, y: 0.57, z: 0}
   - {x: -4.33, y: 0.57, z: 0}
 --- !u!1 &5800985801980881503
 GameObject:

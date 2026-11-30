@@ -18,6 +18,7 @@ public class SettingsManager : MonoBehaviour
     [SerializeField] private Material switchParticleMaterial;
     [SerializeField] private Material oilsMaterial;
     [SerializeField] private Material UIMaterial;
+    [SerializeField] private Material laserMaterial;
     [SerializeField] private ColorPallete defaultPallete;
     [SerializeField] private float tolerance;
     public ColorPallete[] palletes;
@@ -132,6 +133,8 @@ public class SettingsManager : MonoBehaviour
         UIMaterial.SetColor("_SpotsColor", pallete.color6);
         UIMaterial.SetColor("_PulseColor", pallete.color7);
 
+        laserMaterial.SetColor("_Color", pallete.color7);
+
         CurrentLightColor = pallete.color7;
         OnPalleteChange?.Invoke(pallete.color7);
 
@@ -195,6 +198,8 @@ public class SettingsManager : MonoBehaviour
         UIMaterial.SetColor("_LiquidColor", defaultPallete.color5);
         UIMaterial.SetColor("_SpotsColor", defaultPallete.color6);
         UIMaterial.SetColor("_PulseColor", defaultPallete.color7);
+
+        laserMaterial.SetColor("_Color", defaultPallete.color7);
 
         CurrentLightColor = defaultPallete.color7;
         OnPalleteChange?.Invoke(defaultPallete.color7);
