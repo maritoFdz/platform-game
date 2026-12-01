@@ -21,29 +21,29 @@ MonoBehaviour:
   canDash: 1
   canDashVertical: 1
   canDashDiagonal: 0
-  dashDistance: 1.6
+  dashDistance: 1.35
   dashTime: 0.05
   dashCooldown: 0.5
   dashBufferTime: 0.1
   decelerationTimeDash: 0.06
-  maxJumpHeight: 3
-  minJumpHeight: 1
-  maxHeightTime: 0.4
+  maxJumpHeight: 2
+  minJumpHeight: 0.67
+  maxHeightTime: 0.33
   jumpBufferTime: 0.15
   accelerationTimeAir: 0.12
   gravityFallMultiplier: 1.75
-  hangTime: 0.1
+  hangTime: 0.08
   maxFallSpeed: 70
   canDoubleJump: 1
   jumpToDoubleJumpTime: 0.2
-  maxDoubleJumpHeight: 2.25
-  minDoubleJumpHeight: 0.5
+  maxDoubleJumpHeight: 1.5
+  minDoubleJumpHeight: 0.33
   wallSlideSpeed: 3
   accelerationTimeWall: 0.5
   wallStickTime: 0.1
-  frontDirectionJump: {x: 15, y: 10}
-  climbJump: {x: 10, y: 14}
-  fallOfMove: {x: 8, y: 5}
+  frontDirectionJump: {x: 15, y: 8.2}
+  climbJump: {x: 10, y: 11.4}
+  fallOfMove: {x: 8, y: 4.1}
   gravitySlideMultiplier: 0.8
   endSlopeBoostX: 3
   slopeSlidingJump: {x: 35, y: 18}
@@ -57,7 +57,7 @@ MonoBehaviour:
   damping: 20
   joinRadius: 1
   splitTrhowTime: 0.25
-  throwInitialVelocity: {x: 15, y: 10}
+  throwInitialVelocity: {x: 18, y: 10}
   accelerationTimeThrow: 1
   throwSpeedFrontMultiplier: 2
   throwingStateSpeedBackMoveMult: 7

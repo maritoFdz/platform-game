@@ -42,7 +42,7 @@ Material:
     m_Ints: []
     m_Floats:
     - _Edge_Smoothness: 15
-    - _GlowIntensity: 3
+    - _GlowIntensity: 1.7
     - _Scale: 5
     - _Thickness: 0.5
     m_Colors:
