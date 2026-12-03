@@ -41,8 +41,8 @@ MonoBehaviour:
   wallSlideSpeed: 3
   accelerationTimeWall: 0.5
   wallStickTime: 0.1
-  frontDirectionJump: {x: 15, y: 8.2}
-  climbJump: {x: 10, y: 11.4}
+  frontDirectionJump: {x: 15, y: 11}
+  climbJump: {x: 10, y: 14}
   fallOfMove: {x: 8, y: 4.1}
   gravitySlideMultiplier: 0.8
   endSlopeBoostX: 3

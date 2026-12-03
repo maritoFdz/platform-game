@@ -122,13 +122,13 @@ MonoBehaviour:
   shakeParameters: {fileID: 11400000, guid: 2a198e6675e0f78489e654ff0ea00900, type: 2}
   speed: 2.5
   closeAcceleration: 70
-  maxCloseSpeed: 40
-  initialCloseSpeed: 5
+  maxCloseSpeed: 50
+  initialCloseSpeed: 0
   raycastOffset: 0.015
   collisionTolerance: 0.05
   rayAmount: 3
   crushTime: 0.03
-  minDustFallVelocity: 3
+  minDustFallVelocity: 5
   locked: 0
 --- !u!61 &5152603006537298484
 BoxCollider2D:
