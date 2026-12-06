@@ -51,7 +51,7 @@ MonoBehaviour:
   upscalePerUnit: 20
   splashFallMinVelocity: 35
   splashWallMinVelocity: 10
-  scaleReductionPerUnit: 0.001
+  scaleReductionPerUnit: 0.0035
   minNormalizedScale: 0.01
   floatingForce: 5
   damping: 20
